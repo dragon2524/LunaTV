@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # 本仓库仅用于分发镜像与收集 issue，无应用源码依赖
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "03:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
