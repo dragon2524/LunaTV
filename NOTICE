@@ -1,0 +1,84 @@
+LUNA / MOONTV 许可与来源说明
+License and Provenance Notice
+
+本文件用于说明本仓库（LunaTV v3.1.2 快照）内容的许可范围、与 MoonTV 的
+关系，以及 Docker 镜像这一独立发行物的授权状态。本文件不构成法律意见。
+
+--------------------------------------------------------------------------------
+1. 本仓库内容的许可
+--------------------------------------------------------------------------------
+
+本仓库为 LunaTV v3.1.2 的快照，内容为文档（README、CHANGELOG）、界面截图、
+logo 与 CI 工作流，不含产品源码。
+
+依据：
+  - 本快照版本的 README 声明 License 为 MIT（MIT 徽章，且 License 段落以
+    [MIT](LICENSE) 指向 LICENSE 文件）；
+  - 上游 MoonTV 仓库的 LICENSE 为 MIT，版权人为 senshinya；
+  - 本仓库中可核验的同源材料（public/ 下 4 个图片、README 与
+    .github/workflows/docker-image.yml 的派生关系）均来自上述 MIT 授权。
+
+结论：本仓库内容以同目录 LICENSE（MIT）提供，版权归原权利人所有。
+v3.1.2 发布时仓库内缺少 LICENSE 文件，本 NOTICE 与 LICENSE 为补齐声明，
+不改变权利人对其当前版本所作的授权选择。
+
+--------------------------------------------------------------------------------
+2. 与 MoonTV 的关系
+--------------------------------------------------------------------------------
+
+LunaTV 与 MoonTV 存在衍生关系，依据：
+
+  - MoonTV 仓库（github.com/senshinya/MoonTV）现仅保留一句
+    「新仓库指路：https://github.com/MoonTechLab/LunaTV」，即公开承认
+    LunaTV 为其后续项目；
+  - 公开发布的 LunaTV 镜像中，app/start.js 与 app/scripts/generate-manifest.js
+    与 MoonTV 仓库同名文件同源（差异仅为格式化与环境变量改名）；
+  - public/ 下 logo.png 与 screenshot1-3.png 与 MoonTV 仓库字节一致
+    （SHA-256 相同）；
+  - 镜像构建阶段序列与 MoonTV Dockerfile 的 runner 阶段逐行对应。
+
+因此本仓库保留上游版权声明 "Copyright (c) 2025 senshinya"，不得移除。
+
+--------------------------------------------------------------------------------
+3. Docker 镜像（独立发行物）
+--------------------------------------------------------------------------------
+
+镜像不在本仓库 MIT 许可范围内。镜像由私有源码仓库构建（见
+.github/workflows/docker-image.yml 中的 secrets.REPO_URL），其中闭源组件的
+授权由镜像发布方决定。
+
+权利人已将项目迁移至 github.com/MoonTechLab/LunaTV，并自 v100.0.0
+（2025-08-26，同时「移除授权相关逻辑」「移除代码混淆」）起将许可改为
+CC BY-NC-SA 4.0（见该仓库根目录 LICENSE）。该变更对已按 MIT 获得的副本
+不具溯及力，但适用于此后构建与分发的镜像。
+
+因此：
+
+  - 镜像 label 不应标注为单一 MIT，否则与镜像实际内容不符；
+  - 当前已发布镜像（org.opencontainers.image.revision 6c0428d，构建于
+    2026-09-10）的 label 为 licenses=NOASSERTION，description 声明
+    CC BY-NC-SA，与上述情况一致，但缺少对 MIT 部分的表达；
+  - 建议在私有源码仓库的 Dockerfile（或构建流程）中改为：
+        LABEL org.opencontainers.image.licenses="MIT AND CC-BY-NC-SA-4.0"
+        LABEL org.opencontainers.image.description="Contains MIT-licensed
+        material (c) 2025 senshinya; see NOTICE in the distribution repo"
+  - 上述修改无法在本仓库完成（Dockerfile 不在本仓库），需在私有源码仓库
+    修改并重新构建后生效。验证方式：
+        docker inspect <image> --format '{{json .Config.Labels}}'
+
+注：CC BY-NC-SA 4.0 的「非商业性使用」与「相同方式共享」要求，与闭源分发
+及一机一码授权在条款层面存在冲突。该冲突的解决权在权利人，本仓库不做单方
+面解释；如需在该许可下分发，应先取得权利人的书面确认或按其指引调整。
+
+--------------------------------------------------------------------------------
+4. 商标与品牌
+--------------------------------------------------------------------------------
+
+MoonTV、LunaTV 名称及相关 logo 的权利归原权利人所有。本仓库为技术文档与
+镜像分发用途，不主张上述商标权利，亦不授权他人使用。
+
+--------------------------------------------------------------------------------
+5. 无担保
+--------------------------------------------------------------------------------
+
+本仓库内容按「原样」（AS IS）提供，不附带任何明示或默示担保。

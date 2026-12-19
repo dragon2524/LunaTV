@@ -28,7 +28,7 @@
 - 🌗 **响应式布局**：桌面侧边栏 + 移动底部导航，自适应各种屏幕尺寸。
 - 👿 **智能去广告**：自动跳过视频中的切片广告（实验性）。
 
-### 注意：本项目为闭源项目，本仓库仅用于分发 docker 镜像和收集 issue，介意请绕道
+### 注意：本项目为闭源项目（不公开源码），本仓库仅用于分发 docker 镜像和收集 issue，介意请绕道；闭源指不公开源码，不影响本仓库文档与资产按 MIT 提供，详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)
 
 <details>
   <summary>点击查看项目截图</summary>
@@ -285,6 +285,10 @@ NEXT_PUBLIC_DOUBAN_IMAGE_PROXY_TYPE 选项解释：
 ## License
 
 [MIT](LICENSE) © 2025 MoonTV & Contributors
+
+本仓库（文档、截图、CI 配置）以 [MIT](LICENSE) 提供，包含源自 MoonTV 的材料（Copyright (c) 2025 senshinya）。LunaTV 与 MoonTV 同源，来源与授权范围详见 [NOTICE](NOTICE)。
+
+发布的 Docker 镜像为独立发行物，其中闭源组件的授权以镜像发布方的声明为准，不在本仓库 MIT 许可范围内。
 
 ## 致谢
 
